@@ -41,23 +41,13 @@ func deserialize_and_merge(serialized: Dictionary) -> void:
 
 func count_matching_weapons(player_index: int) -> int:
 	var number = 0
-	
+	var set_hash = Keys.generate_hash(set_id)
+
 	for weapon in RunData.get_player_weapons_ref(player_index):
-		if _weapon_matches(weapon):
+		if RunData.dr_weapon_matches(weapon, filter, set_hash):
 			number += 1
-	
+
 	return number
-
-
-func _weapon_matches(weapon) -> bool:
-	if filter == Filter.MELEE:
-		return weapon.type == 0
-	elif filter == Filter.RANGED:
-		return weapon.type == 1
-	for weapon_set in weapon.sets:
-		if weapon_set.my_id_hash == Keys.generate_hash(set_id):
-			return true
-	return false
 
 
 func get_args(player_index: int) -> Array:
