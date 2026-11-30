@@ -1,62 +1,50 @@
-extends "res://mods-unpacked/JonathanFox-LegendsOnLeague/content/effects/desert_rose_effect_parent.gd"
+extends "res://items/global/effect.gd"
 
 
-export (PackedScene) var detact_scene: PackedScene
-export (Resource) var lighting_projectiles_stats
 export (float) var chance = 0.335
-export (int) var max_targets = 3
-
-const MONITOR_PATH = "res://mods-unpacked/JonathanFox-LegendsOnLeague/content/characters/lighting_mage/lighting_mage_monitor.gd"
+export (Resource) var lighting_projectiles_stats
 
 
 static func get_id() -> String:
-	return "dr_lighting_mage_effect"
+	return "lol_lighting_mage_effect"
+
+
+func apply(player_index: int) -> void:
+	RunData.get_player_effects(player_index)[Utils.dr_lighting_mage_effect_hash].push_back([chance, lighting_projectiles_stats])
+
+
+func unapply(player_index: int) -> void:
+	RunData.get_player_effects(player_index)[Utils.dr_lighting_mage_effect_hash].erase([chance, lighting_projectiles_stats])
+
+
+func get_args(player_index: int) -> Array:
+	var chance_text = "%.1f" % (chance * 100.0)
+
+	var current_stats = WeaponService.init_ranged_stats(lighting_projectiles_stats, player_index)
+	var damage_text = current_stats.get_damage_text(lighting_projectiles_stats, player_index, [])
+
+	return [chance_text, damage_text, _get_colored_bounce_text(current_stats.bounce)]
+
+
+func _get_colored_bounce_text(bounce: int) -> String:
+	return ("[color=#" + ProgressData.settings.color_positive + "]%s[/color]") % bounce
 
 
 func serialize() -> Dictionary:
 	var serialized = .serialize()
-	
+
 	serialized.dr_chance = chance
-	serialized.dr_max_targets = max_targets
-	if detact_scene != null:
-		serialized.dr_detact_scene_path = detact_scene.resource_path
 	if lighting_projectiles_stats != null:
 		serialized.dr_stats_path = lighting_projectiles_stats.resource_path
-	
+
 	return serialized
 
 
 func deserialize_and_merge(serialized: Dictionary) -> void:
 	.deserialize_and_merge(serialized)
-	
+
 	chance = serialized.dr_chance
-	max_targets = serialized.dr_max_targets
-	detact_scene = load(serialized.dr_detact_scene_path)
 	lighting_projectiles_stats = load(serialized.dr_stats_path)
-
-
-func _on_desert_rose_wave_start(player) -> void:
-	._on_desert_rose_wave_start(player)
-	
-	var monitor = load(MONITOR_PATH).new()
-	monitor.init(chance, max_targets, detact_scene, lighting_projectiles_stats)
-	set_monitor(player.player_index, monitor)
-	player.call_deferred("add_child", monitor)
-
-
-func connect_weapon(weapon) -> void:
-	var monitor = _monitors.get(weapon.player_index)
-	if monitor != null and is_instance_valid(monitor):
-		monitor.connect_weapon(weapon)
-
-
-func get_args(player_index: int) -> Array:
-	var chance_text = "%.1f" % (chance * 100.0)
-	
-	var current_stats = WeaponService.init_ranged_stats(lighting_projectiles_stats, player_index)
-	var damage_text = current_stats.get_damage_text(lighting_projectiles_stats, player_index, [])
-	
-	return [chance_text, damage_text, get_colored_text_by_value(current_stats.bounce, 0)[0]]
 
 
 func _add_custom_args() -> void:

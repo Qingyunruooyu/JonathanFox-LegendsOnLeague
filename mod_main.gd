@@ -11,6 +11,7 @@ const EXTENSION_SCRIPTS = [
 	"player_run_data.gd",
 	"progress_data.gd",
 	"run_data.gd",
+	"main.gd",
 	"player.gd",
 	"entity_spawner.gd",
 	"item_service.gd",
