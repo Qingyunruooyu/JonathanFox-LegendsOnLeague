@@ -16,4 +16,4 @@ custom_args = [  ]
 detact_scene = ExtResource( 3 )
 lighting_projectiles_stats = ExtResource( 2 )
 chance = 0.335
-max_targets = 3
+max_targets = 1

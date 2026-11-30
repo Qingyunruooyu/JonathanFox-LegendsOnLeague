@@ -47,7 +47,6 @@ func connect_safely(obj, signal_name: String, target, call_back: String) -> void
 
 func _refresh_stats() -> void:
 	_current_stats = WeaponService.init_ranged_stats(_stats_resource, _player_index)
-	_current_stats.bounce = 0
 
 
 func _on_stats_updated(player_index) -> void:

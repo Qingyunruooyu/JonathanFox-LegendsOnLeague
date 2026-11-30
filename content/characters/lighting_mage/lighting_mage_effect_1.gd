@@ -56,7 +56,7 @@ func get_args(player_index: int) -> Array:
 	var current_stats = WeaponService.init_ranged_stats(lighting_projectiles_stats, player_index)
 	var damage_text = current_stats.get_damage_text(lighting_projectiles_stats, player_index, [])
 	
-	return [chance_text, damage_text, get_colored_text_by_value(max_targets, 0)[0]]
+	return [chance_text, damage_text, get_colored_text_by_value(current_stats.bounce, 0)[0]]
 
 
 func _add_custom_args() -> void:
