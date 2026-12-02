@@ -5,12 +5,13 @@
 
 [resource]
 script = ExtResource( 1 )
-key = "lol_lighting_mage_effect"
+key = "dr_lighting_mage_effect"
 text_key = "DR_EFFECT_CHARACTER_LIGHTING_MAGE"
-value = 0
+value = 1
 custom_key = ""
 storage_method = 0
 effect_sign = 3
 custom_args = [  ]
 chance = 0.335
-lighting_projectiles_stats = ExtResource( 2 )
+auto_target_enemy = true
+weapon_stats = ExtResource( 2 )

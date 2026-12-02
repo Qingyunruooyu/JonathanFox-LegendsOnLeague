@@ -6,6 +6,8 @@ func _dr_on_enemy_took_damage(enemy, _value, _knockback_direction, _is_crit, _is
 		return
 
 	var from = args.hitbox.from
+	if is_instance_valid(from) and from is PlayerExplosion:
+		from = from.source
 	if from == null or not is_instance_valid(from) or not from is Weapon:
 		return
 
@@ -17,31 +19,18 @@ func _dr_on_enemy_took_damage(enemy, _value, _knockback_direction, _is_crit, _is
 	if effects.empty():
 		return
 
-	var player = null
-	for p in _players:
-		if p.player_index == player_index:
-			player = p
-			break
-	if player == null:
-		return
+	var player = _players[player_index]
 
-	if randf() >= effects[0][0]:
-		return
+	for entry in effects:
+		if entry.size() < 5 or randf() >= entry[4]:
+			continue
 
-	var target = null
-	var nearest = Utils.get_nearest(_entity_spawner.get_all_enemies(), enemy.global_position, 1)
-	if not nearest.empty():
-		target = nearest[0]
-
-	var direction = rand_range(0, 2 * PI)
-	if target != null and is_instance_valid(target):
-		direction = (target.global_position - enemy.global_position).angle()
-
-	var stats = WeaponService.init_ranged_stats(effects[0][1], player_index)
-	var spawn_args = WeaponServiceSpawnProjectileArgs.new()
-	spawn_args.damage_tracking_key_hash = Utils.character_dr_lighting_mage_hash
-	spawn_args.from_player_index = player_index
-	WeaponService.manage_special_spawn_projectile(enemy, stats, direction, false, _entity_spawner, player, spawn_args)
+		var stats = WeaponService.init_ranged_stats(entry[1], player_index)
+		for _i in range(entry[0]):
+			var spawn_args = WeaponServiceSpawnProjectileArgs.new()
+			spawn_args.damage_tracking_key_hash = Utils.character_dr_lighting_mage_hash
+			spawn_args.from_player_index = player_index
+			WeaponService.manage_special_spawn_projectile(enemy, stats, rand_range( - PI, PI), entry[2], _entity_spawner, player, spawn_args)
 
 
 ######## 扩展 ######

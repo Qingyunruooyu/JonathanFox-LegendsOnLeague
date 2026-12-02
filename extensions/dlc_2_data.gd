@@ -3,7 +3,6 @@ extends "res://dlcs/dlc_2/dlc_2_data.gd"
 
 const DR_MUTATION_COPY_BLACKLIST_IDS = [
 	"dr_elites_killer_effect",
-	"lol_lighting_mage_effect",
 ]
 
 
@@ -11,6 +10,7 @@ const DR_MUTATION_MIN_SCALE_IDS = [
 	"dr_chance_weapon_burning",
 	"dr_chance_weapon_kill",
 	"dr_ocean_scourge_explosion",
+	"dr_lighting_mage_effect",
 ]
 
 
@@ -35,6 +35,8 @@ func _scale_copied_effect(effect, player_index: int) -> void:
 			effect._base_burning_data = null
 			effect._burning_data_by_pid = {}
 		"dr_chance_weapon_kill":
+			effect.chance = max(0.01, ceil(stepify(effect.chance * scale * 100.0, 0.001)) / 100.0)
+		"dr_lighting_mage_effect":
 			effect.chance = max(0.01, ceil(stepify(effect.chance * scale * 100.0, 0.001)) / 100.0)
 		"dr_ocean_scourge_explosion":
 			effect.base_damage = int(ceil(effect.base_damage * scale))
