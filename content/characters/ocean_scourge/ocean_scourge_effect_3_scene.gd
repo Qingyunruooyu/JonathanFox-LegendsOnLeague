@@ -1,21 +1,41 @@
 extends Node2D
 
 
-onready var _tween = $Tween
+const FLICKER_TRANSPARENCY: float = 0.25
+
 onready var _sprite = $Sprite
 
-var _duration: = 5.0
+var _duration: float = 5.0
+var _time_left: float = 5.0
+var _flicker_cd: float = 0.0
+var _time_invisible: float = 0.0
 
 
 func init(duration = 5.0):
 	_duration = duration
+	_time_left = duration
+	_flicker_cd = _get_flicker_cd()
 
 
-func _ready():
-	_tween.interpolate_property(_sprite, "scale", Vector2(0.5, 0.5), Vector2(1, 1), _duration, Tween.TRANS_LINEAR, Tween.EASE_IN)
-	_tween.interpolate_property(_sprite, "modulate", Color.white, Color.red, _duration, Tween.TRANS_LINEAR, Tween.EASE_IN)
-	_tween.start()
+func _get_flicker_cd() -> float:
+	return max(0.1, _time_left / 3.25)
 
 
-func _on_Tween_tween_all_completed():
-	queue_free()
+func _physics_process(delta: float) -> void:
+	_time_left -= delta
+
+	if _sprite.self_modulate.a <= FLICKER_TRANSPARENCY:
+		_time_invisible -= delta
+
+		if _time_invisible <= 0.0:
+			_sprite.self_modulate.a = 1.0
+			_flicker_cd = _get_flicker_cd()
+	else:
+		_flicker_cd -= delta
+
+		if _flicker_cd <= 0.0:
+			_sprite.self_modulate.a = FLICKER_TRANSPARENCY
+			_time_invisible = 0.1
+
+	if _time_left <= 0.0:
+		queue_free()

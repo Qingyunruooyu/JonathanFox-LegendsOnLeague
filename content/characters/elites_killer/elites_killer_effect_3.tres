@@ -4,10 +4,10 @@
 
 [resource]
 script = ExtResource( 1 )
-key = "stat_elemental_damage"
+key = "map_size"
 text_key = ""
-value = 10
+value = -33
 custom_key = ""
 storage_method = 0
-effect_sign = 3
+effect_sign = 2
 custom_args = [  ]

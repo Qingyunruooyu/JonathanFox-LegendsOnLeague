@@ -37,5 +37,5 @@ translation_keys_needing_operator = {
 translation_keys_needing_percent = {
 	"dr_effect_character_lighting_mage": [ 0 ],
 	"dr_effect_chance_weapon_burning": [ 1 ],
-	"dr_effect_chance_weapon_kill": [ 1 ],
+	"dr_effect_chance_weapon_kill": [ 1, 3 ],
 }

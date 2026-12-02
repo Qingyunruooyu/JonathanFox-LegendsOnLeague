@@ -6,7 +6,7 @@
 script = ExtResource( 1 )
 key = "level_upgrades_modifications"
 text_key = "EFFECT_LEVEL_UPGRADES_MODIFICATIONS"
-value = 50
+value = 33
 custom_key = ""
 storage_method = 0
 effect_sign = 3

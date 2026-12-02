@@ -1,6 +1,11 @@
-[gd_resource type="Resource" load_steps=15 format=2]
+[gd_resource type="Resource" load_steps=20 format=2]
 
 [ext_resource path="res://weapons/ranged/pistol/1/pistol_data.tres" type="Resource" id=1]
+[ext_resource path="res://weapons/melee/knife/1/knife_data.tres" type="Resource" id=2]
+[ext_resource path="res://weapons/melee/dagger/1/dagger_data.tres" type="Resource" id=3]
+[ext_resource path="res://weapons/melee/plank/1/plank_data.tres" type="Resource" id=5]
+[ext_resource path="res://weapons/ranged/molotov/1/molotov_data.tres" type="Resource" id=10]
+[ext_resource path="res://weapons/ranged/shredder/1/shredder_data.tres" type="Resource" id=11]
 [ext_resource path="res://mods-unpacked/JonathanFox-LegendsOnLeague/content/characters/character_data.gd" type="Script" id=4]
 [ext_resource path="res://mods-unpacked/JonathanFox-LegendsOnLeague/content/characters/ocean_scourge/dr_ocean_scourge_icon.png" type="Texture" id=6]
 [ext_resource path="res://mods-unpacked/JonathanFox-LegendsOnLeague/content/characters/ocean_scourge/ocean_scourge_effect_10.tres" type="Resource" id=7]
@@ -34,4 +39,4 @@ banned_item_groups = [ "lifesteal", "lifesteal_and_hp_regeneration", "hp_regener
 banned_items = [ "item_doc_moth" ]
 banned_upgrades = [ "upgrade_hp_regeneration", "upgrade_lifesteal" ]
 banned_meca_stats = [ "stat_hp_regeneration", "stat_lifesteal" ]
-starting_weapons = [ ExtResource( 1 ) ]
+starting_weapons = [ ExtResource( 2 ), ExtResource( 3 ), ExtResource( 5 ), ExtResource( 1 ), ExtResource( 10 ), ExtResource( 11 ) ]

@@ -11,5 +11,5 @@ custom_key = ""
 storage_method = 0
 effect_sign = 3
 custom_args = [  ]
-nb_stat_scaled = 4
+nb_stat_scaled = 3
 stat_scaled = "stat_elemental_damage"

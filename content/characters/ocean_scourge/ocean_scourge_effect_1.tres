@@ -12,6 +12,7 @@ storage_method = 0
 effect_sign = 3
 custom_args = [  ]
 chance = 0.33
+crit_chance = 0.67
 stats_to_add = [ [ "materials", 1 ] ]
 weapon_type = 1
 tracking_key = "character_dr_ocean_scourge"
