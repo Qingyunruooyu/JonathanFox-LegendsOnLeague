@@ -114,7 +114,9 @@ func _on_timer_timeout(player_index: int) -> void:
 	args.from = owner_player
 	args.damage_tracking_key_hash = Utils.character_dr_ocean_scourge_hash
 	
-	WeaponService.explode(_current_exploding_effect, args)
+	var explosion_instance = WeaponService.explode(_current_exploding_effect, args)
+	if explosion_instance != null:
+		explosion_instance.set_physics_process(true)
 	
 	_last_positions[player_index] = ZoneService.get_rand_pos()
 	var mark = mark_scene.instance()
