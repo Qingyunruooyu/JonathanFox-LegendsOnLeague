@@ -1,11 +1,13 @@
 extends "res://mods-unpacked/JonathanFox-LegendsOnLeague/content/effects/desert_rose_effect_parent.gd"
 
 
-var ELITE_WAVE_DATA = null
+const DR_ELITE_CONVERT_THRESHOLD: int = 20
+const DR_ELITE_MAX_ALIVE: int = 5
 
 var _entity_spawner = null
 var _wave_ended = false
 var _elite_scenes = []
+var _deleted_groups = 0
 
 
 static func get_id() -> String:
@@ -22,8 +24,7 @@ func unapply(player_index: int) -> void:
 
 func _on_last_owner_removed() -> void:
 	if is_instance_valid(_entity_spawner):
-		_entity_spawner.dr_elite_replace_chance = 0.0
-		_entity_spawner.dr_elite_scenes = []
+		_entity_spawner.dr_delete_normal_enemies = false
 
 
 func _on_desert_rose_wave_start(player) -> void:
@@ -35,8 +36,10 @@ func _on_desert_rose_wave_start(player) -> void:
 	_entity_spawner = _main._entity_spawner
 	
 	connect_safely(_entity_spawner, "enemy_spawned", self, "_on_enemy_spawned")
+	connect_safely(_entity_spawner, "dr_enemy_group_deleted", self, "_on_dr_enemy_group_deleted")
 	
 	_wave_ended = false
+	_deleted_groups = 0
 	connect_safely(_main._wave_timer, "timeout", self, "_on_wave_timer_timeout")
 	
 	_elite_scenes.clear()
@@ -52,8 +55,7 @@ func _on_desert_rose_wave_start(player) -> void:
 	for elite in elites:
 		_elite_scenes.push_back(elite.scene)
 	
-	_entity_spawner.dr_elite_scenes = _elite_scenes
-	_entity_spawner.dr_elite_replace_chance = min(1.0, RunData.sum_all_player_effects(key_hash) / 100.0)
+	_entity_spawner.dr_delete_normal_enemies = RunData.sum_all_player_effects(key_hash) > 0
 	
 	spawn_elite()
 
@@ -62,15 +64,20 @@ func _on_wave_timer_timeout() -> void:
 	_wave_ended = true
 
 
-func spawn_elite() -> void:
-	if _entity_spawner.bosses.size() > 5:
-		var rnd_boss = Utils.get_rand_element(_entity_spawner.bosses)
-		rnd_boss.stats.can_drop_consumables = false
-		rnd_boss.stats.value = 0
-		rnd_boss.stats.base_drop_chance = 0
-		rnd_boss.stats.item_drop_chance = 0
-		rnd_boss.die()
+func _on_dr_enemy_group_deleted() -> void:
+	_deleted_groups += 1
 	
+	if _deleted_groups < DR_ELITE_CONVERT_THRESHOLD:
+		return
+	
+	if not is_instance_valid(_entity_spawner) or _entity_spawner.bosses.size() >= DR_ELITE_MAX_ALIVE:
+		return
+	
+	_deleted_groups -= DR_ELITE_CONVERT_THRESHOLD
+	spawn_elite()
+
+
+func spawn_elite() -> void:
 	if _elite_scenes.empty():
 		return
 	
@@ -78,15 +85,11 @@ func spawn_elite() -> void:
 	unit.type = EntityType.BOSS
 	unit.unit_scene = Utils.get_rand_element(_elite_scenes)
 	
-	if not ELITE_WAVE_DATA:
-		ELITE_WAVE_DATA = WaveGroupData.new()
-	ELITE_WAVE_DATA.repeating = randi() % 3
-	ELITE_WAVE_DATA.repeating_interval = randi() % 3 + 5
-	var new_group_data = ELITE_WAVE_DATA.duplicate()
-	new_group_data.is_boss = true
-	new_group_data.wave_units_data.push_back(unit)
+	var group_data = WaveGroupData.new()
+	group_data.is_boss = true
+	group_data.wave_units_data = [unit]
 	
-	_entity_spawner.on_group_spawn_timing_reached(new_group_data)
+	_entity_spawner.on_group_spawn_timing_reached(group_data)
 
 
 func _on_enemy_spawned(enemy) -> void:
